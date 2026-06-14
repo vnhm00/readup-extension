@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Text" subtitle="Ink scale on paper — primary, secondary, disabled, inverse" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); background: var(--surface-default); padding: var(--space-6); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .sw { display: flex; flex-direction: column; gap: var(--space-2); }
+  .sample { height: 64px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: var(--weight-semibold); border: 1px solid var(--border-subtle); }
+  .name { font-size: var(--text-label-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
+  .val { font-size: var(--text-label-sm); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw"><div class="sample" style="background:var(--surface-default);color:var(--text-primary)">Aa</div><span class="name">text.primary</span><span class="val">ink-900</span></div>
+    <div class="sw"><div class="sample" style="background:var(--surface-default);color:var(--text-secondary)">Aa</div><span class="name">text.secondary</span><span class="val">ink-500</span></div>
+    <div class="sw"><div class="sample" style="background:var(--surface-default);color:var(--text-disabled)">Aa</div><span class="name">text.disabled</span><span class="val">ink-300</span></div>
+    <div class="sw"><div class="sample" style="background:var(--surface-inverse);color:var(--text-inverse)">Aa</div><span class="name">text.inverse</span><span class="val">paper-50</span></div>
+  </div>
+</body>
+</html>

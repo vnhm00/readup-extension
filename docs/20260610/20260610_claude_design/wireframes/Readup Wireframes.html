@@ -1,0 +1,862 @@
+<!-- @startingPoint section="Wireframes" subtitle="Lo-fi grayscale wireframes — all extension screens & states" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Readup — Wireframes</title>
+<style>
+  :root{
+    --line:#1A1A1A;        /* text + interactive + outlines */
+    --sec:#A0A0A0;         /* secondary elements */
+    --surface:#E0E0E0;     /* containers / fills */
+    --surface-2:#EEEEEE;   /* lighter fill */
+    --paper:#FFFFFF;
+    --sel:#3A6EA5;         /* ONLY for selected difficulty step */
+    --canvas:#F4F3F1;
+    --mono:"SFMono-Regular",ui-monospace,"Menlo","Consolas",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{background:var(--canvas);font-family:var(--sans);color:var(--line);-webkit-font-smoothing:antialiased;}
+
+  /* ---- page scaffold ---- */
+  .doc{max-width:1180px;margin:0 auto;padding:48px 40px 120px;}
+  .doc-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;}
+  .doc-sub{font-family:var(--mono);font-size:12px;color:var(--sec);margin:0 0 28px;text-transform:uppercase;letter-spacing:.08em;}
+
+  /* ---- legend ---- */
+  .legend{display:flex;flex-wrap:wrap;gap:22px 32px;padding:18px 22px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;margin-bottom:48px;}
+  .legend h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sec);margin:0 0 10px;width:100%;}
+  .key{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;color:var(--line);}
+  .kbox{width:24px;height:16px;border:1.5px solid var(--line);flex:0 0 auto;}
+
+  /* ---- group ---- */
+  .group{margin:0 0 64px;}
+  .group-head{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--line);padding-bottom:8px;margin-bottom:30px;}
+  .group-num{font-family:var(--mono);font-size:12px;background:var(--line);color:#fff;padding:3px 8px;border-radius:3px;letter-spacing:.06em;}
+  .group-title{font-size:18px;font-weight:600;margin:0;white-space:nowrap;}
+  .group-note{font-family:var(--mono);font-size:11px;color:var(--sec);margin-left:auto;}
+  .row{display:flex;flex-wrap:wrap;gap:40px 48px;align-items:flex-start;}
+
+  /* ---- screen frame wrapper ---- */
+  .screen{position:relative;}
+  .corner{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--line);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .corner .st{color:var(--sec);}
+  .dim{font-family:var(--mono);font-size:10px;color:var(--sec);text-align:center;margin-top:8px;}
+
+  /* ---- the panel ---- */
+  .panel{width:320px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;display:flex;flex-direction:column;overflow:hidden;}
+  .panel.h-tall{min-height:520px;}
+  .pf-head{display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1.5px solid var(--surface);}
+  .logo{width:20px;height:20px;flex:0 0 auto;background:var(--line);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cmask id='m'%3E%3Crect width='128' height='128' fill='%23fff'/%3E%3Cpath d='M39,112 V52 H29 L48,24 L67,52 H57 V112 Z' fill='%23000'/%3E%3C/mask%3E%3Cg fill='%23000' mask='url(%23m)'%3E%3Crect x='22' y='16' width='48' height='94' rx='3'/%3E%3Cpath d='M58,16 H74 C100,16 112,31 112,52 C112,73 100,85 74,85 H58 Z'/%3E%3Cpath d='M60,76 L88,76 L112,110 L84,110 Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cmask id='m'%3E%3Crect width='128' height='128' fill='%23fff'/%3E%3Cpath d='M39,112 V52 H29 L48,24 L67,52 H57 V112 Z' fill='%23000'/%3E%3C/mask%3E%3Cg fill='%23000' mask='url(%23m)'%3E%3Crect x='22' y='16' width='48' height='94' rx='3'/%3E%3Cpath d='M58,16 H74 C100,16 112,31 112,52 C112,73 100,85 74,85 H58 Z'/%3E%3Cpath d='M60,76 L88,76 L112,110 L84,110 Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;}
+  .logo.gray{background:var(--sec);}
+  .wordmark{font-size:15px;font-weight:600;letter-spacing:-.01em;}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--line);}
+  .hicon{width:24px;height:24px;border:1.25px solid var(--sec);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--line);background:var(--paper);}
+  .pf-body{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1;}
+
+  /* ---- generic wf primitives ---- */
+  .badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 10px;border:1.25px solid var(--sec);border-radius:999px;font-size:12px;color:var(--line);background:var(--paper);white-space:nowrap;}
+  .swatch-flag{width:14px;height:10px;background:var(--surface);border:1px solid var(--sec);}
+  .preview-2line{font-size:14px;line-height:1.45;color:var(--line);}
+  /* detected-article card: language badge + headline preview grouped as one unit */
+  .detect-card{align-self:stretch;display:flex;flex-direction:column;gap:10px;padding:14px;border:1.25px solid var(--surface);border-radius:8px;background:var(--paper);}
+  .detect-card .badge{margin:0;}
+  /* level preview card: sample paragraph at the selected level (preview before commit) */
+  .preview-card{align-self:stretch;display:flex;flex-direction:column;gap:9px;padding:12px 13px;border:1.25px solid var(--surface);border-radius:8px;background:var(--surface-2);}
+  .preview-cap{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--sec);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;}
+  .preview-cap>span:first-child{white-space:nowrap;}
+  .preview-cap .anim-tag,.preview-cap .ck{flex:none;}
+  .preview-cap b{color:var(--line);font-weight:700;}
+  .preview-text{font-size:12.5px;line-height:1.55;color:var(--line);margin:0;}
+  .sk-line{height:8.5px;border-radius:3px;background:var(--surface);}
+  .sk-line.short{width:55%;}
+  .preview-cap .cap-flag{font-size:13px;margin-right:1px;letter-spacing:0;}
+  .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);}
+  .heading{font-size:15px;font-weight:600;margin:0;}
+  .subtext{font-size:12.5px;line-height:1.5;color:var(--sec);margin:0;}
+  .divider{height:1.25px;background:var(--surface);margin:2px 0;}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1.5px solid var(--line);border-radius:5px;background:var(--paper);font-family:var(--sans);font-size:13px;font-weight:600;color:var(--line);cursor:default;}
+  .btn.primary{background:var(--line);color:#fff;}
+  .btn.full{width:100%;}
+  .btn.sm{height:30px;font-size:12px;padding:0 12px;font-weight:600;}
+  .btn.disabled,.disabled{color:var(--sec);border-color:var(--sec);}
+  .tlink{font-size:12.5px;font-weight:600;color:var(--line);text-decoration:underline;text-underline-offset:2px;}
+  .tlink.muted{color:var(--sec);}
+
+  /* cross-hatch for disabled */
+  .crosshatch{background-image:repeating-linear-gradient(45deg,transparent 0 4px,#C4C4C4 4px 5.2px);}
+
+  /* dashed = hover-only / appears on interaction */
+  .dashed{border:1.4px dashed var(--sec)!important;}
+  .tooltip{position:absolute;font-family:var(--mono);font-size:10.5px;line-height:1.35;color:var(--line);background:var(--paper);border:1.4px dashed var(--sec);border-radius:4px;padding:6px 8px;max-width:150px;z-index:5;}
+
+  /* ---- difficulty scale ---- */
+  .scale-wrap{border:1.25px dashed var(--surface);border-radius:6px;padding:18px 14px 14px;display:flex;flex-direction:column;gap:0;background:var(--surface-2);position:relative;}
+  .scale{display:flex;align-items:center;gap:12px;}
+  .arrow{width:34px;height:34px;flex:0 0 auto;border:1.5px solid var(--line);border-radius:5px;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--line);}
+  .arrow-col{display:flex;flex-direction:column;align-items:center;gap:5px;}
+  .arrow-lbl{font-size:10px;font-weight:600;color:var(--line);}
+  .track{position:relative;flex:1;height:20px;display:flex;align-items:center;}
+  .track .rail{position:absolute;left:8px;right:8px;height:2px;background:var(--sec);}
+  .dots{position:relative;flex:1;display:flex;justify-content:space-between;align-items:center;}
+  .dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--sec);background:var(--paper);}
+  .dot.sel{width:18px;height:18px;border-color:var(--sel);background:var(--sel);box-shadow:0 0 0 4px rgba(58,110,165,.18);}
+  .scale-labels{display:flex;justify-content:space-between;margin-top:13px;}
+  .scale-labels span{flex:1;display:flex;justify-content:center;align-items:flex-end;}
+  /* difficulty 'complexity meter' icon — bars grow toward Original */
+  .lvl{display:inline-flex;align-items:flex-end;gap:2.5px;height:15px;}
+  .lvl b{width:3.5px;background:var(--sec);border-radius:1px;display:block;}
+  .lvl b:nth-child(1){height:5px;}
+  .lvl b:nth-child(2){height:8px;}
+  .lvl b:nth-child(3){height:11px;}
+  .lvl b:nth-child(4){height:14px;}
+  .lvl.l1 b:nth-child(n+2){opacity:.25;}
+  .lvl.l2 b:nth-child(n+3){opacity:.25;}
+  .lvl.l3 b:nth-child(n+4){opacity:.25;}
+  .lvl.sel b{background:var(--sel);}
+  .leveldesc{font-size:12.5px;line-height:1.45;color:var(--line);}
+
+  /* word-list row */
+  .listrow{display:flex;align-items:center;gap:10px;padding:11px 0;}
+  .listrow .li-ic{width:22px;height:22px;border:1.25px solid var(--sec);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--line);}
+  .listrow .li-tx{font-size:13px;color:var(--line);}
+  .listrow .li-ch{margin-left:auto;color:var(--sec);font-size:15px;}
+
+  /* progress bar */
+  .progress{height:5px;border-radius:3px;background:var(--surface);overflow:hidden;position:relative;}
+  .progress .fill{position:absolute;top:0;bottom:0;left:0;width:42%;background:var(--line);}
+  .anim-tag{font-family:var(--mono);font-size:9.5px;color:var(--sec);border:1.2px dashed var(--sec);border-radius:3px;padding:1px 5px;}
+
+  /* ---- callouts (flow below their frame — robust, never clip/overlap) ---- */
+  .callout{display:block;margin-top:8px;font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--line);background:var(--paper);border:1.25px solid var(--sec);border-radius:4px;padding:6px 8px;max-width:300px;}
+  .lead{display:none;}
+
+  /* notes column */
+  .notes{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--line);max-width:240px;}
+  .notes b{color:var(--line);}
+  .notes .n{display:flex;gap:7px;}
+  .notes .n::before{content:"▸";color:var(--sec);}
+
+  /* saved terms table */
+  .wl-item{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:9px 0;border-bottom:1.25px solid var(--surface);}
+  .wl-item .t{font-size:13px;font-weight:600;color:var(--line);}
+  .wl-item .d{font-size:11.5px;color:var(--sec);line-height:1.4;}
+
+  /* empty state */
+  .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:36px 16px;}
+  .empty .eic{width:40px;height:40px;border:1.5px dashed var(--sec);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--sec);}
+  .empty p{font-size:12.5px;line-height:1.5;color:var(--sec);margin:0;max-width:220px;}
+
+  /* error block */
+  .errblock{display:flex;flex-direction:column;gap:11px;padding:16px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface-2);}
+  .errblock .eic{width:26px;height:26px;border:1.5px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;}
+  .errblock .emsg{font-size:12.5px;line-height:1.5;color:var(--line);}
+
+  /* ---- on-article popups ---- */
+  .article-bg{background:var(--paper);border:1.5px solid var(--surface);border-radius:4px;padding:22px;position:relative;width:420px;}
+  .art-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--sec);text-transform:uppercase;margin:0 0 8px;}
+  .art-h{font-size:18px;font-weight:700;line-height:1.2;margin:0 0 12px;color:var(--line);}
+  .art-p{font-size:13.5px;line-height:1.7;color:#3a3a3a;margin:0;}
+  .hl{background:var(--surface);border-bottom:2px solid var(--line);padding:0 2px;}
+  .popup{width:260px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:14px;position:relative;}
+  .popup .pointer{position:absolute;width:14px;height:14px;background:var(--paper);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg);}
+  .popup .pointer.down{top:auto;border-left:none;border-top:none;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);}
+  .popup .term{font-size:16px;font-weight:700;margin:0 0 10px;}
+  .popup .rule{height:1.25px;background:var(--surface);margin:0 0 10px;}
+  .popup .row2{font-size:13px;line-height:1.5;margin:0 0 8px;}
+  .popup .row2 .lab{color:var(--sec);}
+  .popup .ex{font-size:13px;line-height:1.5;color:var(--sec);font-style:italic;margin:0 0 12px;}
+  .popup .saverow{display:flex;justify-content:flex-end;}
+
+  .inline-hint{display:inline-block;font-size:12px;color:var(--sec);border-bottom:1.4px dotted var(--sec);padding-bottom:1px;background:var(--paper);}
+
+  .toast{display:inline-flex;align-items:center;gap:8px;background:var(--line);color:#fff;border-radius:5px;padding:8px 12px;font-size:13px;font-weight:600;}
+  .toast .ck{width:14px;height:14px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;}
+
+  /* ---- context browser frame ---- */
+  .browser{width:1000px;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper);}
+  .chrome{height:42px;background:var(--surface-2);border-bottom:1.5px solid var(--surface);display:flex;align-items:center;gap:8px;padding:0 14px;}
+  .traffic{display:flex;gap:6px;}
+  .traffic i{width:11px;height:11px;border-radius:50%;border:1.25px solid var(--sec);display:block;}
+  .urlbar{flex:1;height:24px;background:var(--paper);border:1.25px solid var(--surface);border-radius:5px;display:flex;align-items:center;padding:0 10px;font-family:var(--mono);font-size:11px;color:var(--sec);}
+  .ext-ic{width:24px;height:24px;border:1.25px solid var(--sec);border-radius:5px;display:flex;align-items:center;justify-content:center;}
+  .ext-ic .logo{width:15px;height:15px;}
+  .viewport{display:flex;height:560px;}
+  .article-area{flex:1;padding:40px 48px;overflow:hidden;position:relative;}
+  .article-area.dimmed::after{content:"";position:absolute;inset:0;background:rgba(170,170,170,.45);}
+  .dim-tag{position:absolute;top:14px;left:14px;z-index:3;font-family:var(--mono);font-size:10px;color:var(--line);background:var(--paper);border:1.4px dashed var(--sec);border-radius:4px;padding:4px 7px;}
+  .ctx-panel{width:320px;flex:0 0 320px;border-left:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column;}
+
+  .measure{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--sec);justify-content:center;margin-bottom:6px;}
+  .measure .bar{height:1.25px;background:var(--sec);flex:1;max-width:120px;position:relative;}
+  .measure .bar::before,.measure .bar::after{content:"";position:absolute;top:-3px;width:1.25px;height:7px;background:var(--sec);}
+  .measure .bar::before{left:0;} .measure .bar::after{right:0;}
+
+  @media print{body{background:#fff;}.doc{padding:20px;}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1 class="doc-title">Readup — Wireframes</h1>
+  <p class="doc-sub">Low-fidelity · grayscale · structure only · MVP browser extension</p>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <h4>Key</h4>
+    <div class="key"><span class="kbox" style="background:#fff"></span> White — base fill</div>
+    <div class="key"><span class="kbox" style="background:var(--surface)"></span> Light gray — surfaces / containers</div>
+    <div class="key"><span class="kbox" style="background:var(--sec);border-color:var(--sec)"></span> Mid gray — secondary elements</div>
+    <div class="key"><span class="kbox" style="background:var(--line)"></span> Near-black — text / interactive</div>
+    <div class="key"><span class="kbox" style="background:var(--sel);border-color:var(--sel)"></span> Blue — selected difficulty step <b style="color:var(--sec);font-weight:400">(only color used)</b></div>
+    <div class="key"><span class="kbox dashed"></span> Dashed — appears on hover / interaction</div>
+    <div class="key"><span class="kbox crosshatch"></span> Cross-hatch — disabled / grayed out</div>
+  </div>
+
+  <!-- ============ GROUP 1 — EXTENSION ICON ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G1</span>
+      <h2 class="group-title">Extension Icon</h2>
+      <span class="group-note">16×16 in actual toolbar / shown here at 2× (32px) + 4× zoom (64px)</span>
+    </div>
+    <div class="row">
+      <!-- Inactive -->
+      <div class="screen">
+        <div class="corner">ICON · <span class="st">Inactive</span></div>
+        <div style="display:flex;align-items:center;gap:24px;padding:18px 22px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:32px;height:32px;border:1.25px solid var(--surface);border-radius:6px;display:flex;align-items:center;justify-content:center;"><span class="logo gray" style="width:20px;height:20px;"></span></div>
+            <span class="dim">32px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:64px;height:64px;border:1.25px solid var(--surface);border-radius:10px;display:flex;align-items:center;justify-content:center;"><span class="logo gray" style="width:40px;height:40px;"></span></div>
+            <span class="dim">64px zoom</span>
+          </div>
+        </div>
+        <div class="notes" style="margin-top:10px;"><div class="n">Gray icon — shown on non-article pages</div></div>
+      </div>
+      <!-- Active -->
+      <div class="screen">
+        <div class="corner">ICON · <span class="st">Active</span></div>
+        <div style="display:flex;align-items:center;gap:24px;padding:18px 22px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:32px;height:32px;border:1.5px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;"><span class="logo" style="width:20px;height:20px;"></span></div>
+            <span class="dim">32px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:64px;height:64px;border:1.5px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;"><span class="logo" style="width:40px;height:40px;"></span></div>
+            <span class="dim">64px zoom</span>
+          </div>
+        </div>
+        <div class="notes" style="margin-top:10px;"><div class="n">Dark / filled icon — article detected, ready</div></div>
+      </div>
+      <!-- Processing -->
+      <div class="screen">
+        <div class="corner">ICON · <span class="st">Processing</span></div>
+        <div style="display:flex;align-items:center;gap:24px;padding:18px 22px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div class="dashed" style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;"><span class="logo" style="width:20px;height:20px;"></span></div>
+            <span class="dim">32px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div class="dashed" style="width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;"><span class="logo" style="width:40px;height:40px;"></span><span class="anim-tag" style="position:absolute;bottom:-9px;background:var(--paper);">animates</span></div>
+            <span class="dim">64px zoom</span>
+          </div>
+        </div>
+        <div class="notes" style="margin-top:10px;"><div class="n">Analysis or rewrite running — spinner / pulse on the icon</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GROUP 2 — DETECTION & ANALYSIS ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G2</span>
+      <h2 class="group-title">Article Detection &amp; Analysis Flow</h2>
+    </div>
+    <div class="row">
+
+      <!-- 2A initial -->
+      <div class="screen">
+        <div class="corner">2A · <span class="st">Panel: Initial State</span></div>
+        <div class="measure"><span class="bar"></span>320px<span class="bar"></span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <div class="detect-card">
+              <div class="badge">🇫🇷 Looks like a French article</div>
+              <div class="preview-2line">Le conseil municipal approuve un nouveau plan de transport pour le centre-ville après des mois de débat…</div>
+            </div>
+            <button class="btn primary full">Analyze Article</button>
+            <p class="subtext">We'll read the article and let you adjust its difficulty</p>
+          </div>
+        </div>
+        <!-- callouts -->
+        <div class="callout" style="top:62px;left:330px;">Header zone — logo · wordmark · close affordance
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:196px;left:330px;">Primary button — full width
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:252px;left:330px;">Article preview — truncated to 2 lines
+          <span class="lead" style="top:14px;left:-150px;width:150px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 2B loading -->
+      <div class="screen">
+        <div class="corner">2B · <span class="st">Analysis Loading State</span></div>
+        <div class="measure"><span class="bar"></span>320px<span class="bar"></span></div>
+        <div class="panel h-tall">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body" style="justify-content:center;align-items:center;text-align:center;gap:18px;">
+            <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <div class="progress" style="width:180px;"><span class="fill"></span></div>
+              <span class="anim-tag">animated bar</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <p style="margin:0;font-size:13px;color:var(--line);font-weight:600;">Reading article…</p>
+              <p style="margin:0;font-size:12px;color:var(--sec);">Analyzing difficulty…</p>
+              <p style="margin:0;font-size:12px;color:var(--sec);">Almost ready…</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="top:150px;left:330px;">Loading zone occupies the space where the difficulty scale will appear
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:300px;left:330px;">Status text updates sequentially, ~1.5s apart · no cancel action
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ GROUP 3 — DIFFICULTY CONTROL ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G3</span>
+      <h2 class="group-title">Difficulty Control Flow</h2>
+      <span class="group-note">Click a stop to preview · explicit "Rewrite full article" commits · scale stays dominant</span>
+    </div>
+    <div class="row">
+      <!-- 3A Original / default -->
+      <div class="screen">
+        <div class="corner">3A · <span class="st">Original Selected (default after analysis)</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot sel"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4 sel"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Reading · <b>Original</b></span></div>
+              <p class="preview-text">Le conseil municipal a approuvé un plan de transport controversé pour le centre-ville à l'issue de plusieurs mois de débats houleux. Les élus espèrent désengorger les artères principales, tandis que les commerçants redoutent une baisse de la fréquentation.</p>
+            </div>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+          </div>
+        </div>
+        <div class="callout" style="top:150px;left:330px;width:170px;">Scale = primary interactive zone
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:236px;left:330px;width:180px;">Click any stop to <b>preview</b> a paragraph at that level — the article is not rewritten yet
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 3B Previewing — loading -->
+      <div class="screen">
+        <div class="corner">3B · <span class="st">Level Selected — Preview Loading</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Preview · <b>Easier 1</b></span><span class="anim-tag">Generating…</span></div>
+              <div class="sk-line"></div><div class="sk-line"></div><div class="sk-line short"></div>
+            </div>
+            <div class="btn primary full disabled">Rewrite full article</div>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+          </div>
+        </div>
+        <div class="callout" style="top:196px;left:330px;width:175px;">Previewing rewrites just one short paragraph — fast and cheap vs. the whole article
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 3C Previewing — ready (KEY screen) -->
+      <div class="screen">
+        <div class="corner">3C · <span class="st">Level Selected — Preview Ready</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Preview · <b>Easier 1</b></span></div>
+              <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats. Les élus veulent réduire la circulation. Mais les commerçants ont peur de perdre des clients.</p>
+            </div>
+            <div class="btn primary full">Rewrite full article</div>
+            <p class="subtext" style="text-align:center;margin-top:-2px;">Article stays as-is until you rewrite</p>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+          </div>
+        </div>
+        <div class="callout" style="top:150px;left:330px;width:175px;">User reads a concrete sample, not an abstract label
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:250px;left:330px;width:175px;">Explicit commit — the heavy rewrite is intentional, never a surprise
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 3D Rewriting -->
+      <div class="screen">
+        <div class="corner">3D · <span class="st">Rewriting State</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card" style="opacity:.5;">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Preview · <b>Easier 1</b></span></div>
+              <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats. Les élus veulent réduire la circulation. Mais les commerçants ont peur de perdre des clients.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="progress"><span class="fill"></span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="anim-tag">animated bar</span><span style="font-size:12.5px;color:var(--line);font-weight:600;">Rewriting full article…</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+          </div>
+        </div>
+        <div class="callout" style="top:248px;left:330px;width:170px;">Applies the previewed level to the entire article
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 3E Applied -->
+      <div class="screen">
+        <div class="corner">3E · <span class="st">Easier 1 Applied</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Applied · <b>Easier 1</b></span><span class="ck" style="color:var(--line);">✓</span></div>
+              <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats. Les élus veulent réduire la circulation. Mais les commerçants ont peur de perdre des clients.</p>
+            </div>
+            <div class="divider"></div>
+            <a class="tlink">Restore original</a>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+          </div>
+        </div>
+        <div class="callout" style="top:236px;left:330px;width:175px;">Now applied to the page · Restore original becomes available
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+    </div>
+    <p class="notes" style="margin-top:16px;max-width:560px;"><span class="n"><span><b>On the article page:</b> text dims to ~40% opacity while rewriting — see context frame G6.</span></span></p>
+  </section>
+
+  <!-- ============ GROUP 4 — ON-ARTICLE ELEMENTS ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G4</span>
+      <h2 class="group-title">On-Article Elements</h2>
+      <span class="group-note">Render on the article page, not in the panel · popup max 280px</span>
+    </div>
+    <div class="row">
+
+      <!-- 4A pre-analysis prompt -->
+      <div class="screen">
+        <div class="corner">4A · <span class="st">Analysis Prompt (Pre-Analysis)</span></div>
+        <div class="article-bg" style="width:380px;">
+          <p class="art-kicker">Urbanisme</p>
+          <!-- popup -->
+          <div class="popup" style="width:240px;margin:4px auto 14px;">
+            <span class="pointer down" style="bottom:-8px;left:166px;"></span>
+            <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--line);">Analyze article to explain this term</p>
+            <button class="btn primary sm full">Analyze Article</button>
+          </div>
+          <p class="art-p">Le plan a été approuvé à l’issue de plusieurs mois de débats <span class="hl">houleux</span>, les élus citant le dossier à presque chaque séance ce printemps.</p>
+        </div>
+        <div class="callout" style="top:120px;left:390px;width:160px;">Appears on article page, not in panel · pointer anchored to selected word · max 280px
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 4A·2 analyzing in place -->
+      <div class="screen">
+        <div class="corner">4A·2 · <span class="st">Analyzing to Explain Term — in-place progress</span></div>
+        <div class="article-bg" style="width:380px;">
+          <p class="art-kicker">Urbanisme</p>
+          <div class="popup" style="width:240px;margin:4px auto 14px;">
+            <span class="pointer down" style="bottom:-8px;left:166px;"></span>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--line);">Analyzing the article to explain <b>“houleux”</b>…</p>
+            <div class="progress"><span class="fill"></span></div>
+          </div>
+          <p class="art-p">…à l’issue de plusieurs mois de débats <span class="hl">houleux</span>.</p>
+        </div>
+        <div class="callout" style="top:120px;left:390px;width:168px;">Clicking “Analyze Article” keeps the popup anchored — a calm progress bar fills in place, then the explanation replaces it
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 4B post-analysis popup -->
+      <div class="screen">
+        <div class="corner">4B · <span class="st">Inline Help Popup (Post-Analysis)</span></div>
+        <div class="article-bg" style="width:400px;">
+          <p class="art-kicker">Urbanisme</p>
+          <p class="art-h">Le conseil approuve un plan de transport pour le centre-ville</p>
+          <div class="popup" style="margin:6px auto 16px;">
+            <span class="pointer down" style="bottom:-8px;left:162px;"></span>
+            <p class="term">houleux</p>
+            <div class="rule"></div>
+            <p class="row2"><span class="lab">Definition:</span> heated; stormy</p>
+            <p class="ex">Example : « Le débat fut houleux jusqu’au vote final. »</p>
+            <div class="rule" style="margin:13px 0 12px;"></div><button class="btn sm full">＋ Save term</button>
+          </div>
+          <p class="art-p">Les débats furent <span class="hl">houleux</span> jusqu’au vote, ont indiqué les élus, avant l’adoption du nouveau plan.</p>
+        </div>
+        <div class="callout" style="top:150px;left:410px;width:160px;">Term large/semibold at top · pointer anchored to word · dismisses on click outside
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+    </div>
+
+    <div class="row" style="margin-top:36px;">
+      <!-- 4C selection edge case -->
+      <div class="screen">
+        <div class="corner">4C · <span class="st">Selection Edge Case</span></div>
+        <div class="article-bg" style="width:380px;">
+          <p class="art-p"><span style="background:var(--surface);">Le conseil municipal a approuvé un plan de transport controversé pour le centre-ville à l’issue de</span> plusieurs mois de débats houleux.</p>
+          <div style="margin-top:10px;"><span class="inline-hint">Select a word or short phrase</span></div>
+        </div>
+        <div class="callout" style="top:60px;left:390px;width:160px;">Selection too long / crosses sentences. Minimal inline message — no popup, no button, no box.
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 4D toast -->
+      <div class="screen">
+        <div class="corner">4D · <span class="st">Toast Notification</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="logo"></span><span class="wordmark">Readup</span>
+            <span class="head-right"><span class="hicon">✕</span></span>
+          </div>
+          <div class="pf-body" style="position:relative;">
+            <span class="label">Reading level</span>
+            <div class="scale-wrap">
+              <div class="scale">
+                <div class="track"><div class="rail"></div>
+                  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Applied · <b>Easier 1</b></span><span class="ck" style="color:var(--line);">✓</span></div>
+              <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats. Les élus veulent réduire la circulation. Mais les commerçants ont peur de perdre des clients.</p>
+            </div>
+            <div class="divider"></div>
+            <a class="tlink">Restore original</a>
+            <div class="divider"></div>
+            <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+            <!-- toast docked bottom -->
+            <div style="position:absolute;left:0;right:0;bottom:-4px;display:flex;justify-content:center;">
+              <div class="toast"><span class="ck">✓</span>Saved — houleux</div>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="top:250px;left:330px;width:160px;">Docked at panel bottom · does not obscure the scale · auto-dismisses after 2s
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ GROUP 5 — SAVED TERMS ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G5</span>
+      <h2 class="group-title">Saved Terms</h2>
+      <span class="group-note">Shown inline beneath the difficulty scale — no separate screen</span>
+    </div>
+    <div class="row">
+
+      <!-- 5A populated -->
+      <div class="screen">
+        <div class="corner">5A · <span class="st">Saved Terms — Populated</span></div>
+        <div class="panel">
+          <div class="pf-head">
+            <span class="head-right" style="margin-left:0;"><span class="hicon">←</span></span>
+            <span class="wordmark" style="font-size:14px;">Saved this session</span>
+          </div>
+          <div class="pf-body" style="gap:0;">
+            <div class="wl-item"><span class="t">houleux</span><span class="d">heated; stormy</span></div>
+            <div class="wl-item"><span class="t">désengorger</span><span class="d">to relieve congestion</span></div>
+            <div class="wl-item"><span class="t">artère</span><span class="d">a main road; thoroughfare</span></div>
+            <div class="wl-item"><span class="t">fréquentation</span><span class="d">footfall; patronage</span></div>
+            <div class="wl-item"><span class="t">riverain</span><span class="d">a local resident</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:16px;">
+              <button class="btn sm">Copy all</button>
+              <a class="tlink">Clear list</a>
+            </div>
+            <p class="subtext" style="margin-top:14px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p>
+          </div>
+        </div>
+        <div class="callout" style="top:96px;left:330px;width:170px;">Most recent at top · panel scrolls internally if list is long
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+        <div class="callout" style="top:300px;left:330px;width:170px;">Copy all copies: term [tab] definition [tab] example
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+      <!-- 5B empty -->
+      <div class="screen">
+        <div class="corner">5B · <span class="st">Saved Terms — Empty State</span></div>
+        <div class="panel h-tall">
+          <div class="pf-head">
+            <span class="head-right" style="margin-left:0;"><span class="hicon">←</span></span>
+            <span class="wordmark" style="font-size:14px;">Saved this session</span>
+          </div>
+          <div class="pf-body" style="justify-content:space-between;">
+            <div class="empty">
+              <span class="eic">icon</span>
+              <p>No terms saved yet. Select a word or short phrase while reading to save it.</p>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:16px;">
+                <button class="btn sm crosshatch disabled">Copy all</button>
+                <a class="tlink muted">Clear list</a>
+              </div>
+              <p class="subtext" style="margin-top:14px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="top:300px;left:330px;width:160px;">Copy all + Clear list disabled (cross-hatch / grayed) when empty
+          <span class="lead" style="top:14px;left:-22px;width:22px;height:1.25px;"></span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ GROUP 7 — ERROR STATES ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G7</span>
+      <h2 class="group-title">Error States</h2>
+      <span class="group-note">Contained in panel · no full-screen takeover · shown at reduced width</span>
+    </div>
+    <div class="row" style="gap:26px;">
+      <!-- E1 -->
+      <div class="screen">
+        <div class="corner">E1 · <span class="st">Language undetected</span></div>
+        <div class="panel" style="width:240px;">
+          <div class="pf-head"><span class="logo"></span><span class="wordmark" style="font-size:14px;">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+          <div class="pf-body">
+            <div class="errblock"><span class="eic">!</span><p class="emsg">We couldn't detect the article language.</p><button class="btn sm full">Dismiss</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- E2 -->
+      <div class="screen">
+        <div class="corner">E2 · <span class="st">Extraction failed</span></div>
+        <div class="panel" style="width:240px;">
+          <div class="pf-head"><span class="logo"></span><span class="wordmark" style="font-size:14px;">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+          <div class="pf-body">
+            <div class="errblock"><span class="eic">!</span><p class="emsg">We couldn't read this article. It may be behind a paywall or use an unsupported format.</p><button class="btn sm full">Dismiss</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- E3 -->
+      <div class="screen">
+        <div class="corner">E3 · <span class="st">Rewrite failed</span></div>
+        <div class="panel" style="width:240px;">
+          <div class="pf-head"><span class="logo"></span><span class="wordmark" style="font-size:14px;">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+          <div class="pf-body">
+            <div class="errblock"><span class="eic">!</span><p class="emsg">Something went wrong. Please try again.</p><button class="btn sm full">Retry</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- E4 -->
+      <div class="screen">
+        <div class="corner">E4 · <span class="st">No connection</span></div>
+        <div class="panel" style="width:240px;">
+          <div class="pf-head"><span class="logo"></span><span class="wordmark" style="font-size:14px;">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+          <div class="pf-body">
+            <div class="errblock"><span class="eic">!</span><p class="emsg">Check your internet connection and retry.</p><button class="btn sm full">Retry</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- E5 -->
+      <div class="screen">
+        <div class="corner">E5 · <span class="st">Article too short</span></div>
+        <div class="panel" style="width:240px;">
+          <div class="pf-head"><span class="logo"></span><span class="wordmark" style="font-size:14px;">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+          <div class="pf-body">
+            <div class="errblock"><span class="eic">!</span><p class="emsg">This article is too short to adjust.</p><button class="btn sm full">Dismiss</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GROUP 6 — CONTEXT FRAMES ============ -->
+  <section class="group">
+    <div class="group-head">
+      <span class="group-num">G6</span>
+      <h2 class="group-title">Context Frame — Panel + Article Page</h2>
+    </div>
+
+    <!-- 6.1 reading + popup -->
+    <div class="screen" style="margin-bottom:44px;">
+      <div class="corner">6.1 · <span class="st">Difficulty Control (Easier 1) + Inline Help Popup open</span></div>
+      <div class="browser">
+        <div class="chrome">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div class="urlbar">https://www.lemonde.example/transport/centre-ville</div>
+          <div class="ext-ic"><span class="logo"></span></div>
+        </div>
+        <div class="viewport">
+          <div class="article-area">
+            <p class="art-kicker">Urbanisme</p>
+            <p class="art-h" style="font-size:30px;max-width:560px;">Le conseil approuve un plan de transport pour le centre-ville</p>
+            <p class="art-p" style="font-size:16px;max-width:560px;margin-bottom:16px;">Le conseil municipal a approuvé un plan de transport controversé pour le centre-ville à l’issue de plusieurs mois de débats, un projet que les élus défendent comme bien plus simple à mettre en œuvre que plusieurs propositions antérieures, bloquées à maintes reprises en commission au cours des deux derniers exercices budgétaires sur fond de désaccords sur les coûts et les délais.</p>
+            <p class="art-p" style="font-size:16px;max-width:560px;">Les partisans citent la fréquentation de la ligne pilote, tandis que les détracteurs jugent le calendrier optimiste. Même après des mois de débats <span class="hl">houleux</span>, le financement n’a pas encore franchi son ultime vote.</p>
+            <!-- popup anchored ABOVE "houleux" -->
+            <div class="popup" style="position:absolute;left:48px;top:144px;">
+              <span class="pointer down" style="bottom:-8px;left:40px;"></span>
+              <p class="term">houleux</p>
+              <div class="rule"></div>
+              <p class="row2"><span class="lab">Definition:</span> heated; stormy</p>
+              <p class="ex">Example : « Le débat fut houleux jusqu’au vote final. »</p>
+              <div class="rule" style="margin:13px 0 12px;"></div><button class="btn sm full">＋ Save term</button>
+            </div>
+          </div>
+          <div class="ctx-panel">
+            <div class="pf-head"><span class="logo"></span><span class="wordmark">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+            <div class="pf-body">
+              <span class="label">Reading level</span>
+              <div class="scale-wrap"><div class="scale">
+                
+                <div class="track"><div class="rail"></div><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div></div>
+              </div><div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div></div>
+              <div class="preview-card">
+              <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Applied · <b>Easier 1</b></span><span class="ck" style="color:var(--line);">✓</span></div>
+              <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats. Les élus veulent réduire la circulation. Mais les commerçants ont peur de perdre des clients.</p>
+            </div>
+              <div class="divider"></div>
+              <a class="tlink">Restore original</a>
+              <div class="divider"></div>
+              <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;">
+        <span class="anim-tag" style="border-style:solid;">Article area: remaining viewport width</span>
+        <span class="anim-tag" style="border-style:solid;">Panel: 320px</span>
+        <span class="anim-tag" style="border-style:solid;">Article renders at full page typography — panel does not reflow it</span>
+        <span class="anim-tag" style="border-style:solid;">Popup anchored to selected word in article body</span>
+      </div>
+    </div>
+
+    <!-- 6.2 rewrite dim -->
+    <div class="screen">
+      <div class="corner">6.2 · <span class="st">Rewriting State — article dimmed ~40%</span></div>
+      <div class="browser">
+        <div class="chrome">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div class="urlbar">https://www.lemonde.example/transport/centre-ville</div>
+          <div class="ext-ic dashed"><span class="logo"></span></div>
+        </div>
+        <div class="viewport">
+          <div class="article-area dimmed">
+            <span class="dim-tag">article text dims to ~40% while rewriting</span>
+            <p class="art-kicker">Urbanisme</p>
+            <p class="art-h" style="font-size:30px;max-width:560px;">Le conseil approuve un plan de transport pour le centre-ville</p>
+            <p class="art-p" style="font-size:16px;max-width:560px;margin-bottom:16px;">Le conseil municipal a approuvé un plan de transport controversé pour le centre-ville à l’issue de plusieurs mois de débats houleux, un projet jugé plus simple à mettre en œuvre que les propositions antérieures.</p>
+            <p class="art-p" style="font-size:16px;max-width:560px;">Les détracteurs jugent le calendrier optimiste et rappellent que le financement n’a pas encore franchi son vote final en commission.</p>
+          </div>
+          <div class="ctx-panel">
+            <div class="pf-head"><span class="logo"></span><span class="wordmark">Readup</span><span class="head-right"><span class="hicon">✕</span></span></div>
+            <div class="pf-body">
+              <span class="label">Reading level</span>
+              <div class="scale-wrap"><div class="scale">
+                
+                <div class="track"><div class="rail"></div><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot sel"></span><span class="dot"></span></div></div>
+              </div><div class="scale-labels"><span><i class="lvl l1"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l2"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l3 sel"><b></b><b></b><b></b><b></b></i></span><span><i class="lvl l4"><b></b><b></b><b></b><b></b></i></span></div></div>
+              <div class="preview-card" style="opacity:.5;">
+                <div class="preview-cap"><span><span class="cap-flag">🇫🇷</span> Preview · <b>Easier 1</b></span></div>
+                <p class="preview-text">Le conseil municipal a voté un nouveau plan de transport pour le centre-ville, après plusieurs mois de débats.</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div class="progress"><span class="fill"></span></div>
+                <div style="display:flex;align-items:center;gap:8px;"><span class="anim-tag">animated bar</span><span style="font-size:12.5px;color:var(--line);font-weight:600;">Rewriting full article…</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="saved-inline"><span class="label">Saved terms (0)</span><p class="subtext" style="margin-top:6px;">No terms yet. Select a word or short phrase while reading to save it here.</p><p class="subtext" style="margin-top:8px;display:flex;align-items:center;gap:6px;">◷ Clears when you close this tab</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

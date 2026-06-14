@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Accent & status" subtitle="Sage accent + brick error, with subtle washes" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); background: var(--surface-default); color: var(--text-primary); padding: var(--space-6); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+  .sw { display: flex; flex-direction: column; gap: var(--space-2); }
+  .chip { height: 64px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+  .name { font-size: var(--text-label-sm); font-weight: var(--weight-medium); }
+  .val { font-size: var(--text-label-sm); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--accent-default)"></div><span class="name">accent.default</span><span class="val">sage-600</span></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-hover)"></div><span class="name">accent.hover</span><span class="val">sage-700</span></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-subtle)"></div><span class="name">accent.subtle</span><span class="val">sage-100</span></div>
+    <div class="sw"><div class="chip" style="background:var(--status-error)"></div><span class="name">status.error</span><span class="val">brick-600</span></div>
+    <div class="sw"><div class="chip" style="background:var(--status-error-subtle)"></div><span class="name">error.subtle</span><span class="val">brick-100</span></div>
+  </div>
+</body>
+</html>

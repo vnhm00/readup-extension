@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="currentColor" role="img" aria-label="Readup">
+  <mask id="ru-arrow">
+    <rect width="128" height="128" fill="#fff"></rect>
+    <path d="M39,112 V52 H29 L48,24 L67,52 H57 V112 Z" fill="#000"></path>
+  </mask>
+  <g mask="url(#ru-arrow)">
+    <rect x="22" y="16" width="48" height="94" rx="3"></rect>
+    <path d="M58,16 H74 C100,16 112,31 112,52 C112,73 100,85 74,85 H58 Z"></path>
+    <path d="M60,76 L88,76 L112,110 L84,110 Z"></path>
+  </g>
+</svg>

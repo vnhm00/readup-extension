@@ -1,0 +1,30 @@
+<!-- @dsCard group="Spacing" viewport="700x200" name="Radius & elevation" subtitle="Three radii + two shadow levels" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); background: var(--surface-subtle); color: var(--text-primary); padding: var(--space-6); display: flex; gap: var(--space-8); align-items: center; }
+  .group { display: flex; gap: var(--space-5); align-items: center; }
+  .item { display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+  .box { width: 72px; height: 56px; background: var(--surface-default); border: 1px solid var(--border-default); }
+  .name { font-size: var(--text-label-sm); font-weight: var(--weight-medium); }
+  .val { font-size: var(--text-label-sm); color: var(--text-secondary); }
+  .divider { width: 1px; align-self: stretch; background: var(--border-default); }
+</style>
+</head>
+<body>
+  <div class="group">
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><span class="name">radius.sm</span><span class="val">6 · buttons</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><span class="name">radius.md</span><span class="val">10 · panel</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><span class="name">radius.lg</span><span class="val">14 · popup</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="group">
+    <div class="item"><div class="box" style="border:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)"></div><span class="name">shadow.sm</span><span class="val">popup</span></div>
+    <div class="item"><div class="box" style="border:0;border-radius:var(--radius-md);box-shadow:var(--shadow-md)"></div><span class="name">shadow.md</span><span class="val">panel</span></div>
+  </div>
+</body>
+</html>

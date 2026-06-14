@@ -1,0 +1,54 @@
+<!-- @dsCard group="Extension" viewport="1280x720" name="Extension — interactive panel" subtitle="Faux French article + 320px panel: detect → analyze → difficulty (preview/commit), inline word lookup, saved terms, errors, light/dark" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Readup — Extension</title>
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--surface-subtle);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  #stage { height: 100vh; }
+  ::selection { background: var(--accent-subtle); }
+  /* hide scrollbars on the reading column for a cleaner page, keep scrollability */
+  .ru-scroll { scrollbar-width: thin; scrollbar-color: var(--border-default) transparent; }
+  .ru-scroll::-webkit-scrollbar { width: 10px; }
+  .ru-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 8px; border: 3px solid transparent; background-clip: padding-box; }
+  .ru-scroll::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+      <rect width="128" height="128" fill="#2E7561" />
+      <g transform="translate(28,24) scale(0.56)">
+        <mask id="tm"><rect width="128" height="128" fill="#fff" /><path d="M39,112 V52 H29 L48,24 L67,52 H57 V112 Z" fill="#000" /></mask>
+        <g fill="#FBFAF7" mask="url(#tm)">
+          <rect x="22" y="16" width="48" height="94" rx="3" />
+          <path d="M58,16 H74 C100,16 112,31 112,52 C112,73 100,85 74,85 H58 Z" />
+          <path d="M60,76 L88,76 L112,110 L84,110 Z" />
+        </g>
+      </g>
+    </svg>
+  </template>
+
+  <div id="stage"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js?v=1"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="ru-data.jsx"></script>
+  <script type="text/babel" src="ru-bits.jsx"></script>
+  <script type="text/babel" src="ru-screens.jsx"></script>
+  <script type="text/babel" src="ru-app.jsx"></script>
+</body>
+</html>

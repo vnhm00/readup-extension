@@ -1,0 +1,20 @@
+/* ============================================================
+   Readup — Spacing Tokens (base-4)
+   ============================================================ */
+
+:root {
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;   /* panel padding floor */
+  --space-5:  20px;   /* panel padding ceiling */
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Layout constants */
+  --panel-width: 320px;
+  --popup-max-width: 280px;
+}

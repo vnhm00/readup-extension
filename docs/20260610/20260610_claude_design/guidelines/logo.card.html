@@ -1,0 +1,62 @@
+<!-- @dsCard group="Brand" viewport="700x150" name="Logo mark" subtitle="R lettermark — upward arrow knocked out of the stem. Accent, dark, white. Legible 16–48px." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--surface-default);
+    color: var(--text-primary);
+    padding: var(--space-6);
+    display: flex;
+    gap: var(--space-8);
+    align-items: flex-end;
+  }
+  .logo { display: inline-flex; }
+  .logo svg { display: block; }
+  .col { display: flex; flex-direction: column; gap: var(--space-3); align-items: center; }
+  .row { display: flex; gap: var(--space-6); align-items: flex-end; }
+  .cap { font-size: var(--text-label-sm); color: var(--text-secondary); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+  .swatch { display: flex; gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); }
+  .on-light { background: var(--surface-default); border: 1px solid var(--border-default); }
+  .on-dark { background: var(--ink-900); }
+  .accent { color: var(--accent-default); }
+  .dark { color: var(--ink-900); }
+  .white { color: var(--surface-default); }
+</style>
+</head>
+<body>
+  <div class="col">
+    <div class="row">
+      <span class="logo accent" style="width:48px;height:48px"></span>
+      <span class="logo accent" style="width:32px;height:32px"></span>
+      <span class="logo accent" style="width:16px;height:16px"></span>
+    </div>
+    <span class="cap">48 · 32 · 16 px</span>
+  </div>
+
+  <div class="col">
+    <div class="swatch on-light">
+      <span class="logo accent" style="width:28px;height:28px"></span>
+      <span class="logo dark" style="width:28px;height:28px"></span>
+    </div>
+    <span class="cap">On light</span>
+  </div>
+
+  <div class="col">
+    <div class="swatch on-dark">
+      <span class="logo accent" style="width:28px;height:28px"></span>
+      <span class="logo white" style="width:28px;height:28px"></span>
+    </div>
+    <span class="cap">On dark</span>
+  </div>
+
+  <script>
+    const mark = i => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="currentColor"><mask id="ru${i}"><rect width="128" height="128" fill="#fff"/><path d="M39,112 V52 H29 L48,24 L67,52 H57 V112 Z" fill="#000"/></mask><g mask="url(#ru${i})"><rect x="22" y="16" width="48" height="94" rx="3"/><path d="M58,16 H74 C100,16 112,31 112,52 C112,73 100,85 74,85 H58 Z"/><path d="M60,76 L88,76 L112,110 L84,110 Z"/></g></svg>`;
+    document.querySelectorAll('.logo').forEach((el, i) => { el.innerHTML = mark(i); const s = el.querySelector('svg'); s.setAttribute('width','100%'); s.setAttribute('height','100%'); });
+  </script>
+</body>
+</html>

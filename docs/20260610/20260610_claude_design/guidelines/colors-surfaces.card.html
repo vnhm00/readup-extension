@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Surfaces & borders" subtitle="Warm-paper neutrals — backgrounds and dividers (light)" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); background: var(--surface-default); color: var(--text-primary); padding: var(--space-6); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+  .sw { display: flex; flex-direction: column; gap: var(--space-2); }
+  .chip { height: 64px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+  .name { font-size: var(--text-label-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
+  .val { font-size: var(--text-label-sm); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--surface-default)"></div><span class="name">surface.default</span><span class="val">paper-50</span></div>
+    <div class="sw"><div class="chip" style="background:var(--surface-subtle)"></div><span class="name">surface.subtle</span><span class="val">paper-100</span></div>
+    <div class="sw"><div class="chip" style="background:var(--surface-inverse)"></div><span class="name">surface.inverse</span><span class="val">ink-900</span></div>
+    <div class="sw"><div class="chip" style="background:var(--border-default)"></div><span class="name">border.default</span><span class="val">paper-300</span></div>
+    <div class="sw"><div class="chip" style="background:var(--border-subtle)"></div><span class="name">border.subtle</span><span class="val">paper-200</span></div>
+  </div>
+</body>
+</html>

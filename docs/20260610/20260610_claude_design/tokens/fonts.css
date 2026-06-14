@@ -1,0 +1,9 @@
+/* ============================================================
+   Readup — Fonts
+   Typeface: Inter (the spec's stated choice).
+   NOTE: Loaded from the Google Fonts CDN — no local font
+   binaries were provided. Swap this @import for local
+   @font-face rules if you want offline / self-hosted fonts.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');

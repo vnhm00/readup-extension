@@ -1,0 +1,27 @@
+<!-- @dsCard group="Type" viewport="700x340" name="Type scale" subtitle="Inter — named scale from popup.term down to label.sm" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); background: var(--surface-default); color: var(--text-primary); padding: var(--space-6); }
+  .row { display: flex; align-items: baseline; gap: var(--space-5); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+  .row:last-child { border-bottom: 0; }
+  .tag { flex: 0 0 120px; font-size: var(--text-label-sm); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .specimen { flex: 1; color: var(--text-primary); }
+  .meta { flex: 0 0 96px; text-align: right; font-size: var(--text-label-sm); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="tag">popup.term</span><span class="specimen" style="font-size:var(--text-popup-term);font-weight:var(--weight-semibold);line-height:var(--leading-tight)">ubiquitous</span><span class="meta">16 · 600</span></div>
+  <div class="row"><span class="tag">popup.body</span><span class="specimen" style="font-size:var(--text-popup-body);font-weight:var(--weight-regular);line-height:var(--leading-relaxed)">present everywhere; found in all places</span><span class="meta">15 · 400</span></div>
+  <div class="row"><span class="tag">heading.lg</span><span class="specimen" style="font-size:var(--text-heading-lg);font-weight:var(--weight-semibold);line-height:var(--leading-snug)">Adjust difficulty</span><span class="meta">16 · 600</span></div>
+  <div class="row"><span class="tag">heading.md</span><span class="specimen" style="font-size:var(--text-heading-md);font-weight:var(--weight-medium);line-height:var(--leading-snug)">Saved this session</span><span class="meta">14 · 500</span></div>
+  <div class="row"><span class="tag">body.md</span><span class="specimen" style="font-size:var(--text-body-md);font-weight:var(--weight-regular);line-height:var(--leading-relaxed)">We'll read the article and let you adjust its difficulty.</span><span class="meta">14 · 400</span></div>
+  <div class="row"><span class="tag">label.md</span><span class="specimen" style="font-size:var(--text-label-md);font-weight:var(--weight-medium);line-height:var(--leading-tight)">Analyze Article</span><span class="meta">13 · 500</span></div>
+  <div class="row"><span class="tag">body.sm</span><span class="specimen" style="font-size:var(--text-body-sm);font-weight:var(--weight-regular);line-height:var(--leading-normal)">written for native speakers</span><span class="meta">12 · 400</span></div>
+  <div class="row"><span class="tag">label.sm</span><span class="specimen" style="font-size:var(--text-label-sm);font-weight:var(--weight-medium);line-height:var(--leading-tight);letter-spacing:var(--tracking-caps);text-transform:uppercase">Clears on close</span><span class="meta">11 · 500</span></div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/feedback/**",
+              "components/reader/**",
+              "ui_kits/extension/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter))/i]",
+        "message": "Font not provided by the design system. Available: Inter."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:flag|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: flag, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|disabled|fullWidth|iconLeft|iconRight|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, disabled, fullWidth, iconLeft, iconRight, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DifficultyScale'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|loading|showDescription|style|key|ref|className|style|children)$/]",
+        "message": "<DifficultyScale> doesn't accept that prop. Declared props: value, onChange, loading, showDescription, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|children|key|ref|className|style|children)$/]",
+        "message": "<EmptyState> doesn't accept that prop. Declared props: icon, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ErrorBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:message|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<ErrorBlock> doesn't accept that prop. Declared props: message, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InlineHelpPopup'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|term|definition|example|arrow|arrowOffset|saved|onSave|onAnalyze|style|key|ref|className|style|children)$/]",
+        "message": "<InlineHelpPopup> doesn't accept that prop. Declared props: variant, term, definition, example, arrow, arrowOffset, saved, onSave, onAnalyze, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InlineHelpPopup'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:pre|analyzing|post)$/]",
+        "message": "<InlineHelpPopup> variant must be one of 'pre' | 'analyzing' | 'post'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InlineHelpPopup'] > JSXAttribute[name.name='arrow'] > Literal[value!=/^(?:top|bottom)$/]",
+        "message": "<InlineHelpPopup> arrow must be one of 'top' | 'bottom'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|children|key|ref|className|style|children)$/]",
+        "message": "<TextLink> doesn't accept that prop. Declared props: tone, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextLink'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:accent|danger)$/]",
+        "message": "<TextLink> tone must be one of 'accent' | 'danger'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toast'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|term|key|ref|className|style|children)$/]",
+        "message": "<Toast> doesn't accept that prop. Declared props: children, term."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "DifficultyScale": {
+        "replaces": []
+      },
+      "EmptyState": {
+        "replaces": []
+      },
+      "ErrorBlock": {
+        "replaces": []
+      },
+      "InlineHelpPopup": {
+        "replaces": []
+      },
+      "TextLink": {
+        "replaces": []
+      },
+      "Toast": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-default",
+      "--accent-hover",
+      "--accent-subtle",
+      "--border-default",
+      "--border-subtle",
+      "--brick-100",
+      "--brick-600",
+      "--font-sans",
+      "--ink-300",
+      "--ink-500",
+      "--ink-700",
+      "--ink-900",
+      "--leading-normal",
+      "--leading-relaxed",
+      "--leading-snug",
+      "--leading-tight",
+      "--overlay-article",
+      "--panel-width",
+      "--paper-100",
+      "--paper-200",
+      "--paper-300",
+      "--paper-400",
+      "--paper-50",
+      "--popup-max-width",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--sage-100",
+      "--sage-600",
+      "--sage-700",
+      "--shadow-md",
+      "--shadow-sm",
+      "--space-0",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--status-error",
+      "--status-error-subtle",
+      "--surface-default",
+      "--surface-inverse",
+      "--surface-subtle",
+      "--text-body-md",
+      "--text-body-sm",
+      "--text-disabled",
+      "--text-heading-lg",
+      "--text-heading-md",
+      "--text-inverse",
+      "--text-label-md",
+      "--text-label-sm",
+      "--text-popup-body",
+      "--text-popup-term",
+      "--text-primary",
+      "--text-secondary",
+      "--tracking-caps",
+      "--weight-medium",
+      "--weight-regular",
+      "--weight-semibold"
+    ],
+    "tokenKinds": {
+      "--paper-50": "color",
+      "--paper-100": "color",
+      "--paper-200": "color",
+      "--paper-300": "color",
+      "--paper-400": "color",
+      "--ink-300": "color",
+      "--ink-500": "color",
+      "--ink-700": "color",
+      "--ink-900": "color",
+      "--sage-700": "color",
+      "--sage-600": "color",
+      "--sage-100": "color",
+      "--brick-600": "color",
+      "--brick-100": "color",
+      "--surface-default": "color",
+      "--surface-subtle": "color",
+      "--surface-inverse": "color",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-disabled": "font",
+      "--text-inverse": "font",
+      "--border-default": "color",
+      "--border-subtle": "color",
+      "--accent-default": "color",
+      "--accent-hover": "color",
+      "--accent-subtle": "color",
+      "--status-error": "color",
+      "--status-error-subtle": "color",
+      "--overlay-article": "color",
+      "--font-sans": "font",
+      "--text-heading-lg": "font",
+      "--text-heading-md": "font",
+      "--text-body-md": "font",
+      "--text-body-sm": "font",
+      "--text-label-md": "font",
+      "--text-label-sm": "font",
+      "--text-popup-body": "font",
+      "--text-popup-term": "font",
+      "--weight-regular": "font",
+      "--weight-medium": "font",
+      "--weight-semibold": "font",
+      "--leading-tight": "font",
+      "--leading-snug": "font",
+      "--leading-normal": "font",
+      "--leading-relaxed": "font",
+      "--tracking-caps": "font",
+      "--space-0": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--panel-width": "spacing",
+      "--popup-max-width": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-pill": "radius",
+      "--shadow-sm": "shadow",
+      "--shadow-md": "shadow"
+    },
+    "fontFamilies": [
+      "Inter"
+    ]
+  }
+}

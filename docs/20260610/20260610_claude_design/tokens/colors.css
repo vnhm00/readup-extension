@@ -1,0 +1,101 @@
+/* ============================================================
+   Readup — Color Tokens
+   Calm, literary, warm-paper palette. Sage accent.
+   Light mode is the default (:root). Dark mode under
+   [data-theme="dark"] and prefers-color-scheme fallback.
+   ============================================================ */
+
+:root {
+  /* --- Raw palette: warm paper neutrals --------------------- */
+  --paper-50:  #FBFAF7;  /* lightest paper */
+  --paper-100: #F4F2EC;
+  --paper-200: #EDE9E0;
+  --paper-300: #E2DDD2;
+  --paper-400: #C9C3B6;
+  --ink-300:   #A8A296;
+  --ink-500:   #6B655B;
+  --ink-700:   #3A362F;
+  --ink-900:   #24211C;  /* warm near-black */
+
+  /* --- Raw palette: sage accent ----------------------------- */
+  --sage-700: #245E4E;
+  --sage-600: #2E7561;  /* brand accent */
+  --sage-100: #E1EDE8;
+
+  /* --- Raw palette: brick (error) --------------------------- */
+  --brick-600: #B4453B;
+  --brick-100: #F6E4E1;
+
+  /* --- Semantic: surfaces ----------------------------------- */
+  --surface-default: var(--paper-50);
+  --surface-subtle:  var(--paper-100);
+  --surface-inverse: var(--ink-900);
+
+  /* --- Semantic: text --------------------------------------- */
+  --text-primary:   var(--ink-900);
+  --text-secondary: var(--ink-500);
+  --text-disabled:  var(--ink-300);
+  --text-inverse:   var(--paper-50);
+
+  /* --- Semantic: borders ------------------------------------ */
+  --border-default: var(--paper-300);
+  --border-subtle:  var(--paper-200);
+
+  /* --- Semantic: accent ------------------------------------- */
+  --accent-default: var(--sage-600);
+  --accent-hover:   var(--sage-700);
+  --accent-subtle:  var(--sage-100);
+
+  /* --- Semantic: status ------------------------------------- */
+  --status-error:        var(--brick-600);
+  --status-error-subtle: var(--brick-100);
+
+  /* --- Semantic: overlay ------------------------------------ */
+  /* Dims the article page to ~40% while rewriting */
+  --overlay-article: rgba(36, 33, 28, 0.40);
+}
+
+/* ============================================================
+   DARK MODE — warm dim reading environment (not OLED black)
+   ============================================================ */
+
+[data-theme="dark"] {
+  /* --- Raw palette: warm dark neutrals ---------------------- */
+  --paper-50:  #1C1B19;  /* warm near-black base */
+  --paper-100: #24221E;
+  --paper-200: #2E2C26;
+  --paper-300: #3A372F;
+  --paper-400: #4A463C;
+  --ink-300:   #6A655B;
+  --ink-500:   #A39E92;
+  --ink-700:   #C9C4B8;
+  --ink-900:   #E8E4DB;  /* warm off-white */
+
+  --sage-700: #74C8AD;
+  --sage-600: #5FB89C;
+  --sage-100: #233A33;
+
+  --brick-600: #E07A6B;
+  --brick-100: #3A2622;
+
+  --surface-default: var(--paper-50);
+  --surface-subtle:  var(--paper-100);
+  --surface-inverse: var(--ink-900);
+
+  --text-primary:   var(--ink-900);
+  --text-secondary: var(--ink-500);
+  --text-disabled:  var(--ink-300);
+  --text-inverse:   var(--paper-50);
+
+  --border-default: var(--paper-300);
+  --border-subtle:  var(--paper-200);
+
+  --accent-default: var(--sage-600);
+  --accent-hover:   var(--sage-700);
+  --accent-subtle:  var(--sage-100);
+
+  --status-error:        var(--brick-600);
+  --status-error-subtle: var(--brick-100);
+
+  --overlay-article: rgba(10, 9, 8, 0.55);
+}

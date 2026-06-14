@@ -1,0 +1,11 @@
+/* ============================================================
+   Readup — Radius Tokens
+   Rounded but not bubbly. Note-app, not chat-bubble.
+   ============================================================ */
+
+:root {
+  --radius-sm: 6px;   /* buttons, tags */
+  --radius-md: 10px;  /* panel containers, cards, inputs */
+  --radius-lg: 14px;  /* tooltips and popups */
+  --radius-pill: 999px; /* badges */
+}
